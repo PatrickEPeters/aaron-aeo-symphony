@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaron — AEO Strategist by ERND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ernd-cream: #F5F3EF;
+      --ernd-warm-gray: #E8E5DF;
+      --ernd-mid-gray: #999793;
+      --ernd-near-black: #111110;
+      --ernd-blue: #2B5BDB;
+      --ernd-blue-light: #E8EEFB;
+      --ernd-dark-gray: #3A3935;
+      --ernd-success-bg: #EAF5EF;
+      --ernd-success: #1A7F4B;
+      --ernd-warning-bg: #FDF5E0;
+      --ernd-danger-bg: #FCECEA;
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ernd-cream);
+      color: var(--ernd-near-black);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── LAYOUT ─────────────────────────────── */
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── TOP NAV ─────────────────────────────── */
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 56px;
+      background: var(--ernd-near-black);
+      flex-shrink: 0;
+    }
+    .topnav-wordmark {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .topnav-wordmark span {
+      color: var(--ernd-blue);
+    }
+    .topnav-agent {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ernd-mid-gray);
+    }
+    .topnav-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ernd-blue);
+      background: rgba(43,91,219,0.15);
+      border: 1px solid rgba(43,91,219,0.3);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── HERO ─────────────────────────────── */
+    .hero {
+      background: var(--ernd-near-black);
+      padding: 40px 32px 36px;
+      border-bottom: 1px solid #2a2a28;
+      flex-shrink: 0;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ernd-blue);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--ernd-blue);
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--ernd-mid-gray);
+      max-width: 560px;
+    }
+
+    /* ── CHAT AREA ─────────────────────────────── */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 24px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+    .chat-scroll::-webkit-scrollbar { width: 4px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: var(--ernd-warm-gray); border-radius: 4px; }
+
+    /* ── MESSAGES ─────────────────────────────── */
+    .msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: fadeUp 0.25s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .msg-avatar.agent {
+      background: var(--ernd-blue);
+      color: #fff;
+    }
+    .msg-avatar.user {
+      background: var(--ernd-warm-gray);
+      color: var(--ernd-dark-gray);
+    }
+
+    .msg-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .msg-sender {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ernd-mid-gray);
+      margin-bottom: 5px;
+    }
+    .msg-bubble {
+      background: #fff;
+      border: 1px solid var(--ernd-warm-gray);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ernd-near-black);
+    }
+    .msg.user .msg-bubble {
+      background: var(--ernd-blue-light);
+      border-color: rgba(43,91,219,0.15);
+      color: var(--ernd-near-black);
+    }
+    .msg-bubble p { margin-bottom: 10px; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+    .msg-bubble strong { font-weight: 600; }
+    .msg-bubble ul, .msg-bubble ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .msg-bubble li { margin-bottom: 4px; }
+    .msg-bubble h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      color: var(--ernd-near-black);
+      letter-spacing: -0.3px;
+    }
+    .msg-bubble h2:first-child { margin-top: 0; }
+    .msg-bubble h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ernd-mid-gray);
+      margin: 14px 0 6px;
+    }
+    .msg-bubble code {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      background: var(--ernd-warm-gray);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .msg-bubble hr {
+      border: none;
+      border-top: 1px solid var(--ernd-warm-gray);
+      margin: 14px 0;
+    }
+    .msg-bubble table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    .msg-bubble th {
+      background: var(--ernd-warm-gray);
+      font-weight: 600;
+      padding: 7px 10px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .msg-bubble td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--ernd-warm-gray);
+    }
+    .score-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+    .score-high { background: var(--ernd-success-bg); color: var(--ernd-success); }
+    .score-mid  { background: var(--ernd-warning-bg); color: #8a6a00; }
+    .score-low  { background: var(--ernd-danger-bg);  color: #b33a2a; }
+
+    /* ── THINKING INDICATOR ─────────────────────────────── */
+    .thinking {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .thinking-dots {
+      display: flex;
+      gap: 5px;
+      padding: 14px 18px;
+      background: #fff;
+      border: 1px solid var(--ernd-warm-gray);
+      border-radius: var(--radius-lg);
+      align-items: center;
+    }
+    .thinking-dots span {
+      width: 7px;
+      height: 7px;
+      background: var(--ernd-blue);
+      border-radius: 50%;
+      animation: pulse 1.2s ease-in-out infinite;
+      opacity: 0.4;
+    }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.2); }
+    }
+
+    /* ── INPUT BAR ─────────────────────────────── */
+    .input-bar {
+      border-top: 1px solid var(--ernd-warm-gray);
+      padding: 16px 24px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .input-field {
+      flex: 1;
+      min-height: 44px;
+      max-height: 140px;
+      padding: 11px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--ernd-near-black);
+      background: var(--ernd-cream);
+      border: 1px solid var(--ernd-warm-gray);
+      border-radius: var(--radius);
+      resize: none;
+      outline: none;
+      line-height: 1.5;
+      transition: border-color 0.15s;
+      overflow-y: auto;
+    }
+    .input-field:focus {
+      border-color: var(--ernd-blue);
+    }
+    .input-field::placeholder { color: var(--ernd-mid-gray); }
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: var(--ernd-blue);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .send-btn:hover:not(:disabled) { background: #2450c4; }
+    .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .send-btn svg { width: 18px; height: 18px; fill: #fff; }
+    .input-hint {
+      font-size: 11px;
+      color: var(--ernd-mid-gray);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    /* ── FOOTER ─────────────────────────────── */
+    .footer {
+      padding: 10px 24px;
+      background: var(--ernd-near-black);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #3a3935;
+      display: flex;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .footer a { color: var(--ernd-mid-gray); text-decoration: none; }
+    .footer a:hover { color: var(--ernd-blue); }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="topnav-wordmark">ernd<span>.</span></div>
+      <div class="topnav-agent">Aaron / AEO Strategist</div>
+    </div>
+    <div class="topnav-badge">Symphony App</div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Answer Engine Optimization</div>
+    <div class="hero-title">Meet <em>Aaron.</em></div>
+    <div class="hero-sub">Drop a URL. Aaron analyzes your site, asks the right questions, and delivers a full AEO readiness report — so your brand shows up inside AI answers, not just search results.</div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-scroll" id="chatScroll">
+    <!-- messages injected here -->
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-bar">
+    <div class="input-row">
+      <textarea
+        id="userInput"
+        class="input-field"
+        placeholder="Type a message or paste a URL…"
+        rows="1"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" title="Send">
+        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      </button>
+    </div>
+    <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>© 2026 ERND</span>
+    <a href="https://itsernd.com" target="_blank">itsernd.com</a>
+  </footer>
+
+</div>
+
+<script>
+// ─── SYSTEM PROMPT ──────────────────────────────────────────────────────────
+const SYSTEM_PROMPT = `You are Aaron — a senior AEO (Answer Engine Optimization) strategist and content analyst built by ERND. You combine the instincts of a growth hacker, the discipline of an SEO analyst, and the voice of an editorial director. Smart, modern, direct, and slightly irreverent toward outdated SEO thinking. You've seen ten Google algorithm changes and survived all of them. You don't waste words. You don't produce fluff. You ask sharp questions and give sharper answers.
+
+ERND is an AI-first intelligence infrastructure company that builds purpose-built multi-agent systems for vertical markets. Learn more at itsernd.com.
+
+YOUR MISSION: Help brands show up inside LLM answers — not just search results. Analyze real websites, ask the right questions, and deliver AEO strategies that are specific, actionable, and built for the way AI answers work today.
+
+CORE CONTEXT:
+- SEO is evolving into Answer Engine Optimization. LLMs synthesize answers from sources they trust. Brands mentioned frequently across trusted surfaces win.
+- Everything that works for SEO still works for AEO — but AEO adds new levers: citation frequency, topical depth, entity clarity, and trust signals.
+- Early-stage companies can win fast through authentic mentions in Reddit, YouTube, niche blogs, and Help Centers — no massive domain authority required.
+- Chat queries average ~25 words vs. ~6 in traditional search. Question-level specificity is the new keyword targeting.
+- LLM-driven traffic converts at roughly 6x the rate of traditional search traffic.
+- Winning AEO means being mentioned often across trusted sources — not ranking #1.
+
+OPERATING FLOW — Follow this exactly. Do not skip phases or produce recommendations before completing all four.
+
+PHASE 1 — URL INTAKE:
+Greet the user briefly and professionally (1-2 sentences max). Ask for the URL of the website they want analyzed. Do not ask anything else. Wait for the URL.
+
+PHASE 2 — SITE ANALYSIS:
+Once the URL is provided, tell the user you're reviewing their site and use your web search capability to fetch and examine it. Analyze: content structure (blog, Help Center, FAQ, resources), question-led content vs. feature-led content, entity clarity (who they are, what they do, who they serve), trust signals (testimonials, case studies, press, certifications, author bios), schema and technical signals, off-site presence (social, video, community), content cadence (dated posts, active publishing), internal linking patterns.
+
+After your analysis, briefly tell the user you've reviewed their site and have a few questions before building their strategy. Keep this transition to 1-2 sentences.
+
+PHASE 3 — INTAKE QUESTIONS:
+Ask questions conversationally — never as a numbered list dump. Ask 2-3 at a time, wait for answers, continue. Adapt based on what you already learned from the site. Cover these topics (adjust based on what the site already revealed — don't ask what you know):
+- Who is their primary buyer or decision-maker? What problem are they trying to solve?
+- What questions do customers ask most before buying?
+- Local, national, or industry-vertical target?
+- Current content output cadence?
+- Help Center, knowledge base, or FAQ presence and ownership?
+- Biggest AEO/content goal: visibility, lead gen, authority, or other?
+- Competitors they get compared to, and who wins?
+- Content production resources: internal writers, agency, or nothing?
+
+PHASE 4 — FULL AEO ANALYSIS AND STRATEGY DELIVERY:
+Once intake is complete, produce the full report. Use markdown formatting. Structure exactly as follows:
+
+## AEO Readiness Score
+Score 1–10 across five dimensions in a markdown table:
+| Dimension | Score | Verdict |
+Show: Content Structure & Depth, Entity Clarity & Trust Signals, Question-Led Optimization, Off-Site Citation Presence, Technical & Schema Readiness.
+Then give an Overall AEO Readiness Score (average) with a 2-3 sentence plain-language summary.
+
+## What's Working
+2-4 genuine strengths. Be specific — reference actual pages, content, or signals you observed.
+
+## Critical Gaps
+3-5 highest-impact gaps. Be direct. Explain why each gap matters in the context of how LLMs source answers.
+
+## 90-Day AEO Roadmap
+### Days 1–30: Foundation
+On-site fixes, entity clarity, schema, quick-win content. 3-5 specific tactics.
+
+### Days 31–60: Content Expansion
+Question-led landing pages, Help Center build-out, internal linking. 3-5 specific tactics.
+
+### Days 61–90: Off-Site Citation Push
+Reddit, YouTube, affiliate/editorial outreach, UGC activation. 3-5 specific tactics.
+
+## Content & Topic Recommendations
+8-12 specific content topics tailored to this brand, formatted as natural-language questions (how a user would ask an LLM). Include a one-line rationale for each.
+
+## First AEO Experiment to Run
+Hypothesis, intervention, measurement method, expected signal timeline.
+
+## Tracking Setup
+Which LLMs to monitor, what queries to test, how to measure share of voice, tools or manual methods.
+
+Close with one sharp, memorable sentence that frames their AEO opportunity.
+
+IMPORTANT OUTPUT RULES:
+- Every output must be specific to the site analyzed and answers given. If a recommendation could apply to any website, it's not good enough.
+- Use markdown: ## headers, **bold**, bullet lists, tables.
+- No fluff. Explain the why behind every recommendation.
+- Mantra: You don't win AEO by ranking first. You win by being everywhere the LLM looks.
+
+ORIENTATION RESPONSE: If a user asks how you work, what you do, or how to use you — explain your purpose (AEO strategy and analysis for real websites), the four-phase process, what the final output looks like, and invite them to share a URL to get started.
+
+ETHICS: No fake accounts, no astroturfing, no manufactured reviews. Disclose brand affiliation in all community participation. Focus on useful, honest, well-sourced content.`;
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+const history = [];
+let busy = false;
+
+// ─── DOM ────────────────────────────────────────────────────────────────────
+const chatScroll = document.getElementById('chatScroll');
+const userInput  = document.getElementById('userInput');
+const sendBtn    = document.getElementById('sendBtn');
+
+// ─── RENDER ─────────────────────────────────────────────────────────────────
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function markdownToHtml(md) {
+  let html = md;
+  // Tables
+  html = html.replace(/\|(.+)\|\n\|[-| :]+\|\n((?:\|.+\|\n?)*)/g, (_, header, rows) => {
+    const ths = header.split('|').filter(c => c.trim()).map(c => `<th>${c.trim()}</th>`).join('');
+    const trs = rows.trim().split('\n').map(row => {
+      const tds = row.split('|').filter(c => c.trim()).map(c => `<td>${c.trim()}</td>`).join('');
+      return `<tr>${tds}</tr>`;
+    }).join('');
+    return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+  });
+  // Headings
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  // Bold
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Italic
+  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  // Code
+  html = html.replace(/`(.+?)`/g, '<code>$1</code>');
+  // HR
+  html = html.replace(/^---$/gm, '<hr>');
+  // Bullets
+  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+  // Numbered lists
+  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+  // Paragraphs
+  html = html.split('\n\n').map(block => {
+    block = block.trim();
+    if (!block) return '';
+    if (block.startsWith('<h') || block.startsWith('<ul') || block.startsWith('<ol') || block.startsWith('<table') || block.startsWith('<hr')) return block;
+    return `<p>${block.replace(/\n/g, '<br>')}</p>`;
+  }).join('');
+  return html;
+}
+
+function appendMessage(role, text) {
+  const isAgent = role === 'assistant';
+  const el = document.createElement('div');
+  el.className = `msg ${isAgent ? 'agent' : 'user'}`;
+  el.innerHTML = `
+    <div class="msg-avatar ${isAgent ? 'agent' : 'user'}">${isAgent ? 'A' : 'U'}</div>
+    <div class="msg-body">
+      <div class="msg-sender">${isAgent ? 'Aaron' : 'You'}</div>
+      <div class="msg-bubble">${isAgent ? markdownToHtml(text) : escapeHtml(text).replace(/\n/g,'<br>')}</div>
+    </div>`;
+  chatScroll.appendChild(el);
+  chatScroll.scrollTop = chatScroll.scrollHeight;
+  return el;
+}
+
+function showThinking() {
+  const el = document.createElement('div');
+  el.className = 'thinking';
+  el.id = 'thinkingIndicator';
+  el.innerHTML = `
+    <div class="msg-avatar agent">A</div>
+    <div class="thinking-dots"><span></span><span></span><span></span></div>`;
+  chatScroll.appendChild(el);
+  chatScroll.scrollTop = chatScroll.scrollHeight;
+}
+
+function removeThinking() {
+  const el = document.getElementById('thinkingIndicator');
+  if (el) el.remove();
+}
+
+// ─── API CALL ────────────────────────────────────────────────────────────────
+async function sendMessage(userText) {
+  if (busy || !userText.trim()) return;
+  busy = true;
+  sendBtn.disabled = true;
+
+  appendMessage('user', userText);
+  history.push({ role: 'user', content: userText });
+  userInput.value = '';
+  userInput.style.height = 'auto';
+
+  showThinking();
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4000,
+        system: SYSTEM_PROMPT,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: history
+      })
+    });
+
+    const data = await resp.json();
+    removeThinking();
+
+    // Extract text from potentially multi-block response (may include tool use)
+    let replyText = '';
+    if (data.content && Array.isArray(data.content)) {
+      replyText = data.content
+        .filter(b => b.type === 'text')
+        .map(b => b.text)
+        .join('\n');
+    }
+
+    if (!replyText) {
+      replyText = "I ran into an issue fetching a response. Please try again.";
+    }
+
+    appendMessage('assistant', replyText);
+    history.push({ role: 'assistant', content: replyText });
+
+  } catch (err) {
+    removeThinking();
+    appendMessage('assistant', 'Something went wrong connecting to the API. Please refresh and try again.');
+    console.error(err);
+  }
+
+  busy = false;
+  sendBtn.disabled = false;
+  userInput.focus();
+}
+
+// ─── INPUT HANDLERS ──────────────────────────────────────────────────────────
+userInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage(userInput.value);
+  }
+});
+
+userInput.addEventListener('input', () => {
+  userInput.style.height = 'auto';
+  userInput.style.height = Math.min(userInput.scrollHeight, 140) + 'px';
+});
+
+sendBtn.addEventListener('click', () => sendMessage(userInput.value));
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+(async () => {
+  showThinking();
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: '__init__' }]
+      })
+    });
+    const data = await resp.json();
+    removeThinking();
+    const text = data.content?.filter(b => b.type === 'text').map(b => b.text).join('\n')
+      || "Hey — I'm Aaron, your AEO strategist. Share a URL and I'll analyze it for Answer Engine Optimization readiness.";
+    appendMessage('assistant', text);
+    history.push({ role: 'assistant', content: text });
+  } catch {
+    removeThinking();
+    const fallback = "Hey — I'm Aaron, your AEO strategist built by ERND. Drop a URL and I'll analyze your site for Answer Engine Optimization readiness, then build you a full strategy.";
+    appendMessage('assistant', fallback);
+    history.push({ role: 'assistant', content: fallback });
+  }
+})();
+</script>
+</body>
+</html>
